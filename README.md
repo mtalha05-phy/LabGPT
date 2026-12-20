@@ -1,161 +1,120 @@
+# 🚀 LabGPT — AI-Powered Virtual Physics Experiment Designer
 
-# LabGPT | Virtual Physics Experiment Designer
+**Making Physics Experiments Easier to Understand, Design, and Explore.**
 
-🚀 **Live Website:** [https://labgpt05.vercel.app/](https://labgpt05.vercel.app/)
+[![Live App](https://img.shields.io/badge/Live%20App-Streamlit-red?logo=streamlit)](https://labgpt.streamlit.app/)
+[![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)](https://www.python.org/)
+[![Status](https://img.shields.io/badge/Project-MVP%20Deployed-success)](https://labgpt.streamlit.app/)
 
-LabGPT is an AI-powered virtual physics experiment designer built with Next.js, React, and TypeScript. It helps users transform physics research questions into structured experimental plans and interactive simulations.
-
-The current MVP focuses on **Young's Double-Slit Interference**.
-
-LabGPT maintains a separation between **AI-generated conceptual guidance** and **deterministic physics computation**:
-
-- **AI Experiment Planner:** `src/app/api/plan/route.ts` interprets the user's objective, keeps LLM API keys exclusively on the server using `process.env`, validates responses with Zod, and automatically falls back to curated Demo Mode plans if no API key is configured or an upstream call fails.
-- **Physics Simulation Engine:** `src/lib/physics.ts` handles SI-unit conversions, physical range validation, cosine-squared intensity distribution (`I(y)/I₀ = cos²(πdy/λL)`), fringe spacing (`Δy ≈ λL/d`), and Dan Bruton visible-spectrum RGB mappings locally in TypeScript.
-- **Interactive Simulation:** Users can adjust experimental parameters through sliders without clearing the displayed experiment plan or triggering another AI API request.
+🌐 **Live Application:** [https://labgpt.streamlit.app/](https://labgpt.streamlit.app/)
 
 ---
 
-## 🌐 Live Demo
+## 📌 About the Project
 
-Experience LabGPT directly in your browser:
+LabGPT is an AI-powered virtual physics experiment designer that aims to make physics experiments more accessible, interactive, and easier to understand.
 
-**[Open LabGPT – Virtual Physics Experiment Designer](https://labgpt05.vercel.app/)**
+Traditional physics experiments often require laboratory equipment, technical knowledge, and practical resources that may not be available to every student or learner.
 
-No local installation is required to access the deployed website.
+LabGPT aims to address this challenge by providing a digital environment where users can explore physics experiments, modify experimental parameters, observe simulated results, and understand the scientific principles behind them.
 
----
+The long-term vision is to combine Artificial Intelligence with established physics equations and computational simulations to transform natural-language scientific objectives into structured virtual experiments.
 
-## 📁 Project Structure
+**In simple words, LabGPT aims to work as a virtual physics laboratory assistant, helping users understand, design, and explore experiments without depending entirely on physical laboratory facilities.**
+
+## 🎯 Problem Statement
+
+Learning physics involves more than memorising equations. Understanding physical phenomena requires experimentation, observation, and practical exploration.
+
+However, learners often face challenges such as:
+
+- Limited access to well-equipped physics laboratories.
+- High costs of experimental instruments and equipment.
+- Difficulty understanding complex physical phenomena through textbooks alone.
+- Lack of structured guidance for designing experiments.
+- Limited opportunities to explore how changing experimental conditions affects results.
+
+**LabGPT aims to bridge the gap between theoretical physics and practical experimentation through interactive virtual simulations and future AI-assisted experiment design.**
+
+## 💡 Current Solution and Features
+
+The current MVP focuses on **Young's Double-Slit Interference Experiment**.
+
+Users can:
+
+- Explore the phenomenon of light interference.
+- Adjust the wavelength of light.
+- Change the separation between the two slits.
+- Modify the distance between the slits and the observation screen.
+- Calculate theoretical fringe spacing.
+- Visualise the interference intensity pattern through a graph.
+- Observe how changing experimental parameters affects the results.
+
+### How It Works
+
+1. **Input Parameters:** Users adjust the experimental variables.
+2. **Physics Calculations:** The application applies established mathematical equations.
+3. **Simulation:** The theoretical interference intensity distribution is calculated.
+4. **Visualisation:** Results are displayed through an interactive graphical representation.
+5. **Exploration:** Users modify parameters and compare the resulting patterns.
+
+👉 **[Try LabGPT Live](https://labgpt.streamlit.app/)**
+
+## 🔬 Physics Behind the Simulation
+
+The current experiment is based on Young's Double-Slit Interference, where coherent light passing through two closely spaced slits produces alternating bright and dark interference fringes.
+
+### 1. Fringe Spacing
+
+The distance between consecutive bright fringes is:
+
+\[
+\beta = \frac{\lambda L}{d}
+\]
+
+Where:
+
+- \(\beta\) = Fringe spacing
+- \(\lambda\) = Wavelength of light
+- \(L\) = Distance between the slits and screen
+- \(d\) = Separation between the two slits
+
+### 2. Interference Intensity
+
+The idealised intensity distribution is:
+
+\[
+I(y)=I_0\cos^2\left(\frac{\pi d y}{\lambda L}\right)
+\]
+
+Where:
+
+- \(I(y)\) = Intensity at position \(y\)
+- \(I_0\) = Maximum intensity
+- \(y\) = Position on the observation screen
+
+**Note:** The current simulation uses an idealised two-slit interference model. It does not yet account for the single-slit diffraction envelope or real-world experimental imperfections.
+
+## ⚙️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Streamlit | Interactive web application |
+| NumPy | Numerical computations |
+| Matplotlib | Scientific graph visualisation |
+| GitHub | Version control and collaboration |
+| AI / LLM APIs | Planned AI-assisted experiment design |
+
+### Current Workflow
 
 ```text
-LabGPT/
-├── src/
-│   ├── app/
-│   │   ├── api/
-│   │   │   └── plan/
-│   │   │       └── route.ts
-│   │   ├── globals.css
-│   │   ├── layout.tsx
-│   │   └── page.tsx
-│   ├── components/
-│   │   ├── LabWorkspace.tsx
-│   │   ├── SidebarControls.tsx
-│   │   ├── ExperimentInput.tsx
-│   │   ├── ExperimentPlanView.tsx
-│   │   ├── SimulationSection.tsx
-│   │   └── MathFormula.tsx
-│   └── lib/
-│       ├── physics.ts
-│       ├── schema.ts
-│       └── demoPlans.ts
-├── tests/
-│   └── physics.test.mts
-├── legacy-streamlit/
-├── .env.example
-├── .gitignore
-└── package.json
-```
-
----
-
-## 💻 Local Development
-
-To run LabGPT locally, make sure Node.js is installed.
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/mtalha05-phy/LabGPT.git
-```
-
-### 2. Open the project directory
-
-```bash
-cd LabGPT
-```
-
-### 3. Install dependencies
-
-```bash
-npm install
-```
-
-### 4. Start the development server
-
-```bash
-npm run dev
-```
-
-Open **http://localhost:3000** in your browser.
-
----
-
-## 🤖 Optional Live AI Configuration
-
-Create a `.env.local` file in the root directory and configure either API key:
-
-```env
-OPENAI_API_KEY=your_key_here
-# or
-GEMINI_API_KEY=your_key_here
-```
-
-**Important:** Never expose API keys using `NEXT_PUBLIC_` variables or commit `.env.local` to GitHub.
-
-If neither key is configured, LabGPT runs in **Demo Mode** with curated plans while the physics simulations remain locally calculated.
-
----
-
-## 🧪 Quality Checks
-
-Run the following commands to check the project:
-
-```bash
-npm run test:physics
-npm run typecheck
-npm run lint
-npm run build
-```
-
----
-
-## 🚀 Deployment on Vercel
-
-LabGPT is deployed using Vercel.
-
-To deploy your own instance:
-
-1. Push the project repository to GitHub.
-2. Import the repository into [Vercel](https://vercel.com/).
-3. Vercel automatically detects the Next.js framework.
-4. Optionally configure `OPENAI_API_KEY` or `GEMINI_API_KEY` under **Project Settings → Environment Variables**, according to the backend configuration.
-5. Click **Deploy**.
-
-### Live Deployment
-
-🌐 **[https://labgpt05.vercel.app/](https://labgpt05.vercel.app/)**
-
----
-
-## 🛠️ Technology Stack
-
-- **Frontend:** Next.js, React, TypeScript
-- **Styling:** Tailwind CSS
-- **Validation:** Zod
-- **Mathematics:** KaTeX
-- **Visualization:** Recharts and HTML Canvas
-- **AI Integration:** Server-side LLM API integration
-- **Deployment:** Vercel
-- **Version Control:** Git and GitHub
-
----
-
-## 🎯 Project Vision
-
-LabGPT aims to make physics experimentation more accessible by combining AI-assisted experimental planning with deterministic physics calculations and interactive visualizations.
-
-The goal is to help students and researchers explore physics concepts, understand experimental parameters, and investigate predicted physical behaviour through an accessible virtual laboratory.
-
----
-
-**Developed as a collaborative hackathon project.**
+User Input
+    ↓
+Physics Equations
+    ↓
+Numerical Calculations
+    ↓
+Interference Pattern
+    ↓
+Graphical Visualisation

@@ -1,56 +1,98 @@
-<<<<<<< HEAD
+
 # LabGPT | Virtual Physics Experiment Designer
 
-Modern, Vercel-ready Next.js (App Router) web application for the MVP experiment: **Young's Double-Slit Interference**.
+🚀 **Live Website:** [https://labgpt05.vercel.app/](https://labgpt05.vercel.app/)
 
-LabGPT enforces a strict separation between **AI-generated conceptual guidance** and **verified deterministic physics computation**:
-- **`src/app/api/plan/route.ts`** (Next.js serverless API route) interprets the user's objective, keeps any LLM API key exclusively on the server via `process.env`, validates responses strictly with **Zod**, and falls back automatically to curated **Demo Mode** plans if no key is configured or an upstream call fails.
-- **`src/lib/physics.ts`** executes all SI-unit conversions, physical range validation, cosine-squared intensity distribution (`I(y)/I₀ = cos²(πdy/λL)`), fringe spacing (`Δy ≈ λL/d`), and Dan Bruton visible-spectrum RGB mappings locally in TypeScript.
-- Moving any slider never clears the displayed experiment plan and never re-triggers the AI API.
+LabGPT is an AI-powered virtual physics experiment designer built with Next.js, React, and TypeScript. It helps users transform physics research questions into structured experimental plans and interactive simulations.
+
+The current MVP focuses on **Young's Double-Slit Interference**.
+
+LabGPT maintains a separation between **AI-generated conceptual guidance** and **deterministic physics computation**:
+
+- **AI Experiment Planner:** `src/app/api/plan/route.ts` interprets the user's objective, keeps LLM API keys exclusively on the server using `process.env`, validates responses with Zod, and automatically falls back to curated Demo Mode plans if no API key is configured or an upstream call fails.
+- **Physics Simulation Engine:** `src/lib/physics.ts` handles SI-unit conversions, physical range validation, cosine-squared intensity distribution (`I(y)/I₀ = cos²(πdy/λL)`), fringe spacing (`Δy ≈ λL/d`), and Dan Bruton visible-spectrum RGB mappings locally in TypeScript.
+- **Interactive Simulation:** Users can adjust experimental parameters through sliders without clearing the displayed experiment plan or triggering another AI API request.
 
 ---
 
-## Project Structure
+## 🌐 Live Demo
+
+Experience LabGPT directly in your browser:
+
+**[Open LabGPT – Virtual Physics Experiment Designer](https://labgpt05.vercel.app/)**
+
+No local installation is required to access the deployed website.
+
+---
+
+## 📁 Project Structure
 
 ```text
+LabGPT/
 ├── src/
 │   ├── app/
-│   │   ├── api/plan/route.ts        # Serverless LLM planner + Zod validation + Demo fallback
-│   │   ├── globals.css              # Dark scientific Tailwind v4 styles + KaTeX + custom sliders
-│   │   ├── layout.tsx               # App Router root layout & fonts
-│   │   └── page.tsx                 # Entry page
+│   │   ├── api/
+│   │   │   └── plan/
+│   │   │       └── route.ts
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   └── page.tsx
 │   ├── components/
-│   │   ├── LabWorkspace.tsx         # State orchestration, header, tabs, responsive layout
-│   │   ├── SidebarControls.tsx      # Collapsible left sidebar with validated sliders & reset
-│   │   ├── ExperimentInput.tsx      # Prompt textarea, example chips, validation & submit button
-│   │   ├── ExperimentPlanView.tsx   # Structured cards, KaTeX equation, accordions, Demo badge
-│   │   ├── SimulationSection.tsx    # Metric cards, Recharts graph, 2D Canvas strip, explanation
-│   │   └── MathFormula.tsx          # KaTeX renderer component
+│   │   ├── LabWorkspace.tsx
+│   │   ├── SidebarControls.tsx
+│   │   ├── ExperimentInput.tsx
+│   │   ├── ExperimentPlanView.tsx
+│   │   ├── SimulationSection.tsx
+│   │   └── MathFormula.tsx
 │   └── lib/
-│       ├── physics.ts               # Deterministic double-slit simulation engine
-│       ├── schema.ts                # Shared Zod schemas & example prompts
-│       └── demoPlans.ts             # Curated Demo Mode plans & topic router
-├── tests/physics.test.mts           # Node test suite for physics engine, Zod & demo routing
-├── legacy-streamlit/                # Archived earlier Python/Streamlit MVP
-├── .env.example                     # Optional server-side LLM API key template
-├── .gitignore                       # Ignores .env.local, .next, node_modules, .venv, etc.
+│       ├── physics.ts
+│       ├── schema.ts
+│       └── demoPlans.ts
+├── tests/
+│   └── physics.test.mts
+├── legacy-streamlit/
+├── .env.example
+├── .gitignore
 └── package.json
 ```
 
 ---
 
-## Local Development
+## 💻 Local Development
+
+To run LabGPT locally, make sure Node.js is installed.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/mtalha05-phy/LabGPT.git
+```
+
+### 2. Open the project directory
+
+```bash
+cd LabGPT
+```
+
+### 3. Install dependencies
 
 ```bash
 npm install
+```
+
+### 4. Start the development server
+
+```bash
 npm run dev
 ```
 
-Open **http://localhost:3000** in Chrome.
+Open **http://localhost:3000** in your browser.
 
-### Optional Live AI Configuration
+---
 
-Copy `.env.example` to `.env.local` and set **either** key (never use `NEXT_PUBLIC_`):
+## 🤖 Optional Live AI Configuration
+
+Create a `.env.local` file in the root directory and configure either API key:
 
 ```env
 OPENAI_API_KEY=your_key_here
@@ -58,11 +100,15 @@ OPENAI_API_KEY=your_key_here
 GEMINI_API_KEY=your_key_here
 ```
 
-If neither key is set, LabGPT runs smoothly in **Demo Mode** with realistic cached plans while all physics simulations remain live and exact.
+**Important:** Never expose API keys using `NEXT_PUBLIC_` variables or commit `.env.local` to GitHub.
+
+If neither key is configured, LabGPT runs in **Demo Mode** with curated plans while the physics simulations remain locally calculated.
 
 ---
 
-## Quality Checks
+## 🧪 Quality Checks
+
+Run the following commands to check the project:
 
 ```bash
 npm run test:physics
@@ -73,13 +119,43 @@ npm run build
 
 ---
 
-## Deploy on Vercel
+## 🚀 Deployment on Vercel
 
-1. Push this repository to GitHub (`.gitignore` excludes `.env.local`, `node_modules`, and `.next`).
-2. Import the repository in **Vercel** — framework preset is auto-detected as **Next.js** with zero extra configuration.
-3. *(Optional)* Add `OPENAI_API_KEY` or `GEMINI_API_KEY` under **Project Settings → Environment Variables**.
-4. Click **Deploy**.
-=======
-# LabGPT
-LabGPT is an AI-powered virtual physics experiment designer. A user will enter a physics experiment objective, and our AI will generate an experimental plan, including theory, apparatus, variables, equations, and procedures. Then, a physics simulation engine will calculate and visualize the expected results.
->>>>>>> a9924000d56771d3791c0812e2960c7a96c7866c
+LabGPT is deployed using Vercel.
+
+To deploy your own instance:
+
+1. Push the project repository to GitHub.
+2. Import the repository into [Vercel](https://vercel.com/).
+3. Vercel automatically detects the Next.js framework.
+4. Optionally configure `OPENAI_API_KEY` or `GEMINI_API_KEY` under **Project Settings → Environment Variables**, according to the backend configuration.
+5. Click **Deploy**.
+
+### Live Deployment
+
+🌐 **[https://labgpt05.vercel.app/](https://labgpt05.vercel.app/)**
+
+---
+
+## 🛠️ Technology Stack
+
+- **Frontend:** Next.js, React, TypeScript
+- **Styling:** Tailwind CSS
+- **Validation:** Zod
+- **Mathematics:** KaTeX
+- **Visualization:** Recharts and HTML Canvas
+- **AI Integration:** Server-side LLM API integration
+- **Deployment:** Vercel
+- **Version Control:** Git and GitHub
+
+---
+
+## 🎯 Project Vision
+
+LabGPT aims to make physics experimentation more accessible by combining AI-assisted experimental planning with deterministic physics calculations and interactive visualizations.
+
+The goal is to help students and researchers explore physics concepts, understand experimental parameters, and investigate predicted physical behaviour through an accessible virtual laboratory.
+
+---
+
+**Developed as a collaborative hackathon project.**

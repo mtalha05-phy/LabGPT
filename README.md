@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # LabGPT | Virtual Physics Experiment Designer
 
 Modern, Vercel-ready Next.js (App Router) web application for the MVP experiment: **Young's Double-Slit Interference**.
@@ -78,3 +79,7 @@ npm run build
 2. Import the repository in **Vercel** — framework preset is auto-detected as **Next.js** with zero extra configuration.
 3. *(Optional)* Add `OPENAI_API_KEY` or `GEMINI_API_KEY` under **Project Settings → Environment Variables**.
 4. Click **Deploy**.
+=======
+# LabGPT
+LabGPT is an AI-powered virtual physics experiment designer. A user will enter a physics experiment objective, and our AI will generate an experimental plan, including theory, apparatus, variables, equations, and procedures. Then, a physics simulation engine will calculate and visualize the expected results.
+>>>>>>> a9924000d56771d3791c0812e2960c7a96c7866c

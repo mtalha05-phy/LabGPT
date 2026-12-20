@@ -113,7 +113,7 @@ Where:
 | Muhammad Talha | Mentor & Group Leader |
 | Muhammad Fahad Khan | Team Member (Backend Deployment) |
 | Muhammad Nadeem Anwar | Team Member (Fronted & Integration) |
-| Gul Bano | Team Member |
+| Nimrah | Team Member (PPT Slides) |
 
 ### Current Workflow
 

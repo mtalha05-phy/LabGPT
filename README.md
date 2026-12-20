@@ -106,6 +106,15 @@ Where:
 | GitHub | Version control and collaboration |
 | AI / LLM APIs | Planned AI-assisted experiment design |
 
+## 👥 Project Team
+
+| Name | Role |
+|---|---|
+| Muhammad Talha | Mentor & Group Leader |
+| Muhammad Fahad Khan | Team Member (Backend Deployment) |
+| Muhammad Nadeem Anwar | Team Member (Fronted & Integration) |
+| Gul Bano | Team Member |
+
 ### Current Workflow
 
 ```text
@@ -119,12 +128,3 @@ Interference Pattern
     ↓
 Graphical Visualisation
 
-
-## 👥 Project Team
-
-| Name | Role |
-|---|---|
-| Muhammad Talha | Mentor & Group Leader |
-| Muhammad Fahad Khan | Team Member (Backend Deployment) |
-| Muhammad Nadeem Anwar | Team Member (Fronted & Integration) |
-| Gul Bano | Team Member |

@@ -118,3 +118,12 @@ Numerical Calculations
 Interference Pattern
     ↓
 Graphical Visualisation
+
+## 👥 Project Team
+
+| Name | Role |
+|---|---|
+| Muhammad Talha | Mentor & Group Leader |
+| Muhammad Fahad Khan | Team Member (Backend Deployment) |
+| Muhammad Nadeem Anwar | Team Member (Fronted & Integration) |
+| Gul Bano | Team Member |

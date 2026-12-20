@@ -68,30 +68,30 @@ The current experiment is based on Young's Double-Slit Interference, where coher
 
 The distance between consecutive bright fringes is:
 
-\[
+$$
 \beta = \frac{\lambda L}{d}
-\]
+$$
 
 Where:
 
-- \(\beta\) = Fringe spacing
-- \(\lambda\) = Wavelength of light
-- \(L\) = Distance between the slits and screen
-- \(d\) = Separation between the two slits
+- $\beta$ = Fringe spacing
+- $\lambda$ = Wavelength of light
+- $L$ = Distance between the slits and screen
+- $d$ = Separation between the two slits
 
 ### 2. Interference Intensity
 
 The idealised intensity distribution is:
 
-\[
-I(y)=I_0\cos^2\left(\frac{\pi d y}{\lambda L}\right)
-\]
+$$
+I(y) = I_0 \cos^2\left(\frac{\pi d y}{\lambda L}\right)
+$$
 
 Where:
 
-- \(I(y)\) = Intensity at position \(y\)
-- \(I_0\) = Maximum intensity
-- \(y\) = Position on the observation screen
+- $I(y)$ = Intensity at position $y$
+- $I_0$ = Maximum intensity
+- $y$ = Position on the observation screen
 
 **Note:** The current simulation uses an idealised two-slit interference model. It does not yet account for the single-slit diffraction envelope or real-world experimental imperfections.
 
